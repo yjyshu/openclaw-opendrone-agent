@@ -1,0 +1,36 @@
+{
+  "name": "opendrone.inspect_asset",
+  "description": "Create a human-confirmed drone inspection task and return a report.",
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "vehicle",
+      "target",
+      "inspection_type"
+    ],
+    "properties": {
+      "vehicle": {
+        "type": "string",
+        "description": "Registered OpenDrone vehicle id."
+      },
+      "target": {
+        "type": "string",
+        "description": "Human-readable target such as rack A3 or rooftop panel group 2."
+      },
+      "inspection_type": {
+        "type": "string",
+        "enum": [
+          "photo_capture",
+          "inventory_check",
+          "damage_check",
+          "security_patrol"
+        ]
+      }
+    }
+  },
+  "safety": {
+    "requires_human_confirm": true,
+    "manual_takeover_required": true
+  }
+}
+

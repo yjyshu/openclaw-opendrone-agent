@@ -1,0 +1,33 @@
+{
+  "mission_id": "warehouse-rack-a3-demo",
+  "vehicle": "px4-or-ardupilot-devkit",
+  "requires_human_confirm": true,
+  "tasks": [
+    {
+      "type": "takeoff",
+      "altitude_m": 2.5
+    },
+    {
+      "type": "go_to",
+      "label": "rack-a3-photo-point",
+      "latitude": 22.543096,
+      "longitude": 114.057865,
+      "altitude_m": 3.0
+    },
+    {
+      "type": "capture",
+      "label": "rack-a3-third-tier",
+      "camera": "front",
+      "analysis": "inventory_check"
+    },
+    {
+      "type": "report",
+      "target": "openclaw",
+      "template": "inspection_summary"
+    },
+    {
+      "type": "return_to_launch"
+    }
+  ]
+}
+

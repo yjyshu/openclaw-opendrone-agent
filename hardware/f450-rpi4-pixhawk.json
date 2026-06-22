@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "id": "f450-rpi4-pixhawk",
+  "name": "F450 + Raspberry Pi 4B + Pixhawk Reference Build",
+  "frame": {
+    "type": "quad",
+    "size_class": "450mm",
+    "notes": "Low-cost DIY development frame for bench, simulator, and supervised tests."
+  },
+  "autopilot": {
+    "family": "pixhawk",
+    "firmware": ["px4", "ardupilot"],
+    "connection": ["usb", "uart"],
+    "ground_control": ["qgroundcontrol", "mission-planner"]
+  },
+  "companion_computer": {
+    "type": "raspberry-pi-4b",
+    "os": "linux",
+    "recommended_memory_gb": 4,
+    "runtime": ["python", "mavsdk", "opencv"]
+  },
+  "sensors": [
+    "gps",
+    "compass",
+    "front_camera",
+    "optional_optical_flow"
+  ],
+  "links": {
+    "control": ["rc"],
+    "companion_network": ["wifi", "iphone-hotspot", "4g-usb-modem"],
+    "vehicle_protocol": "mavlink",
+    "openclaw_protocol": ["https", "websocket", "mqtt"]
+  },
+  "capabilities": [
+    "manual_takeover",
+    "waypoint",
+    "capture",
+    "return_to_launch",
+    "report"
+  ],
+  "safety": {
+    "requires_human_confirm": true,
+    "manual_rc_required": true,
+    "geofence_required": true,
+    "simulator_first": true,
+    "bench_test_without_props": true
+  }
+}
+

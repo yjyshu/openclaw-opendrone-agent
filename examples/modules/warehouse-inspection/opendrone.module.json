@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "id": "warehouse-inspection",
+  "name": "Warehouse Inspection",
+  "version": "0.1.0",
+  "type": "mission",
+  "entrypoint": "module.py",
+  "capabilities": [
+    "waypoint",
+    "capture",
+    "report"
+  ],
+  "requires": {
+    "autopilot": [
+      "px4",
+      "ardupilot"
+    ],
+    "adapters": [
+      "mavsdk"
+    ],
+    "sensors": [
+      "front_camera"
+    ]
+  },
+  "safety": {
+    "requires_human_confirm": true,
+    "max_altitude_m": 5,
+    "indoor_ok": true,
+    "outdoor_ok": false
+  }
+}
+

@@ -1,0 +1,33 @@
+[project]
+name = "openclaw-opendrone-agent"
+version = "0.1.0"
+description = "OpenClaw-compatible drone mission agent for MAVLink, PX4, ArduPilot, ROS 2, and vision inspection workflows."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenDrone contributors" }
+]
+keywords = ["drone", "mavlink", "px4", "ardupilot", "openclaw", "robotics", "inspection"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Robotics"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5.0"]
+mavsdk = ["mavsdk>=2.0.0"]
+server = ["fastapi>=0.110.0", "uvicorn>=0.30.0"]
+vision = ["opencv-python>=4.9.0"]
+
+[project.scripts]
+opendrone-agent = "drone_agent.cli:main"
+
+[tool.ruff]
+line-length = 100
+
